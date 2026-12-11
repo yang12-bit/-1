@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球智慧醫療與長照輔具展覽情報網</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+</head>
+<body>
+  <!-- 步驟教學 + AI 語音導覽視窗（教學完成後才開始操作網站） -->
+  <div id="tutorial-overlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+    <div class="tutorial-card">
+      <div class="tut-header">
+        <span class="tut-badge">🤖 AI 語音使用導覽</span>
+        <div class="tut-voice-controls">
+          <button id="btn-voice-toggle" class="voice-btn active" title="開啟或關閉 AI 語音朗讀">
+            🔊 AI 語音開啟中
+          </button>
+          <button id="btn-voice-replay" class="voice-replay-btn" title="重新朗讀本步驟">
+            🔁 重聽本步
+          </button>
+        </div>
+      </div>
+
+      <!-- 步驟進度條 -->
+      <div class="tut-progress-bar">
+        <div id="tut-progress-fill" class="tut-progress-fill" style="width: 25%;"></div>
+      </div>
+      <div class="tut-step-indicator" id="tut-step-indicator">步驟 1 / 4</div>
+
+      <!-- 步驟內容區 -->
+      <div class="tut-body">
+        <div id="tut-icon" class="tut-icon">👋</div>
+        <h2 id="tut-title" class="tut-title">歡迎來到全球智慧醫療與長照輔具展覽情報網</h2>
+        <p id="tut-desc" class="tut-desc">
+          本網站每天自動蒐集國內外最新展覽資訊，並完整保留「去年、今年、明年」三年度的四大領域展會。請跟著 4 個簡單步驟了解操作方式！
+        </p>
+        <div id="tut-highlight" class="tut-highlight">
+          💡 提示：點擊上方「🔊 AI 語音」按鈕可隨時收聽語音解說。
+        </div>
+      </div>
+
+      <!-- 底部導覽按鈕（完成所有步驟後才解鎖開始操作按鈕） -->
+      <div class="tut-footer">
+        <button id="btn-tut-prev" class="tut-nav-btn secondary" disabled>⬅ 上一步</button>
+        <div class="tut-dots" id="tut-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button id="btn-tut-next" class="tut-nav-btn primary">下一步 ➡</button>
+        <button id="btn-tut-start" class="tut-nav-btn start hidden">✅ 教學完成，開始操作網站</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero-header">
+    <div class="container hero-flex">
+      <div class="hero-text">
+        <div class="top-bar-actions">
+          <div class="badge">
+            <span class="pulse-dot"></span>
+            GLOBAL HEALTH & CARE EXPO TRACKER
+          </div>
+          <button id="btn-open-tutorial" class="reopen-tut-btn">🎧 再次觀看 AI 語音操作教學</button>
+        </div>
+
+        <h1>全球智慧醫療與長照輔具展覽公告</h1>
+        <p class="subtitle">
+          每日自動彙整國內外展會動態，涵蓋輔具、長照、遠距醫療與智慧醫療四大領域，自動維護「上一年、今年、明年」完整三年度資訊。
+        </p>
+        <div class="category-pills">
+          <span class="pill" data-cat="輔具">🦽 輔具復健</span>
+          <span class="pill" data-cat="長照">🏡 長期照護</span>
+          <span class="pill" data-cat="遠距醫療">📡 遠距醫療</span>
+          <span class="pill" data-cat="智慧醫療">🧬 智慧醫療</span>
+        </div>
+        <div class="update-info">
+          🔄 系統每日自動同步更新 ｜ 最後更新：<span id="last-updated">載入中...</span>
+        </div>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="190" cy="140" r="115" fill="url(#glowGrad)" opacity="0.55"/>
+          <rect x="45" y="42" width="250" height="175" rx="20" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+          <rect x="65" y="64" width="90" height="12" rx="6" fill="#0EA5E9"/>
+          <rect x="65" y="86" width="140" height="8" rx="4" fill="#CBD5E1"/>
+          <rect x="225" y="62" width="46" height="46" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="2"/>
+          <path d="M248 73V97M236 85H260" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+          <path d="M68 145H115L130 118L148 172L166 130L180 145H268" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="65" y="182" width="60" height="16" rx="8" fill="#CCFBF1"/>
+          <rect x="135" y="182" width="60" height="16" rx="8" fill="#E0F2FE"/>
+          <rect x="205" y="182" width="65" height="16" rx="8" fill="#F1F5F9"/>
+          <circle cx="62" cy="195" r="34" fill="#0284C7"/>
+          <circle cx="62" cy="195" r="20" stroke="#FFFFFF" stroke-width="2"/>
+          <ellipse cx="62" cy="195" rx="9" ry="20" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="42" y1="195" x2="82" y2="195" stroke="#FFFFFF" stroke-width="2"/>
+          <defs>
+            <radialGradient id="glowGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(190 140) rotate(90) scale(115)">
+              <stop stop-color="#38BDF8"/>
+              <stop offset="1" stop-color="#E0F2FE" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filter-panel">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="search-input">🔍 關鍵字搜尋</label>
+          <input type="text" id="search-input" placeholder="輸入展覽名稱、城市、場館..." />
+        </div>
+        <div class="filter-group">
+          <label for="category-filter">📂 展覽類別</label>
+          <select id="category-filter">
+            <option value="ALL">全部類別</option>
+            <option value="輔具">輔具</option>
+            <option value="長照">長照</option>
+            <option value="遠距醫療">遠距醫療</option>
+            <option value="智慧醫療">智慧醫療</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="country-filter">🌏 國家 / 地區</label>
+          <select id="country-filter">
+            <option value="ALL">全部國家</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="year-filter">🗓️ 年份</label>
+          <select id="year-filter">
+            <option value="ALL">全部年份（近三年）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="view-controls">
+        <div class="result-count">
+          共篩選出 <strong id="count-num">0</strong> 場展覽
+          <button id="reset-btn" class="reset-link">清除篩選</button>
+        </div>
+        <div class="tab-buttons">
+          <button id="btn-list-view" class="tab-btn active">📋 展覽卡片列表</button>
+          <button id="btn-calendar-view" class="tab-btn">📅 年度展覽行事曆</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="list-view" class="expo-grid"></section>
+
+    <section id="calendar-view" class="calendar-container hidden">
+      <div class="calendar-jump-bar">
+        <span class="jump-label">📅 快速跳轉至：</span>
+        <select id="cal-jump-year" aria-label="選擇行事曆年份"></select>
+        <select id="cal-jump-month" aria-label="選擇行事曆月份">
+          <option value="01">1 月</option>
+          <option value="02">2 月</option>
+          <option value="03">3 月</option>
+          <option value="04">4 月</option>
+          <option value="05">5 月</option>
+          <option value="06">6 月</option>
+          <option value="07">7 月</option>
+          <option value="08">8 月</option>
+          <option value="09">9 月</option>
+          <option value="10">10 月</option>
+          <option value="11">11 月</option>
+          <option value="12">12 月</option>
+        </select>
+        <button id="cal-jump-today" class="jump-today-btn">回到本月</button>
+      </div>
+      <div id="calendar"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>全球智慧醫療與長照輔具自動化展會情報平台 • Powered by GitHub Actions & GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
